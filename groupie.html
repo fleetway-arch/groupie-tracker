@@ -1,0 +1,38 @@
+<html>
+<head>
+    <!--alright so this is the head-->
+    <title>Groupie Tracker</title>
+    <link rel="stylesheet" href="style.css">
+     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=home" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+     <script src="script.js"></script> 
+</head>
+<body>
+    <header><a href="index.html"><span class="material-symbols-outlined">
+home
+</span></a>search bar probabbly</header>
+
+<div class="info-card">
+    <!-- no need for a range cause it's only 1 artis except one the memebers where we just cycle trough that part of the api -->
+            <h3><u>Name:</u> {{.Artist.Name}}</h3>
+            <h3><u>Members:</u> {{len .Artist.Members}}</h3>
+            {{range .Artist.Members}}
+            <h3>{{.}}</h3>
+            {{end}}
+            <h3><u>Formation Year:</u> {{.Artist.CreationDate}}</h3>
+            <h3><u>Origin:</u> {{.Artist.FirstAlbum}}</h3>
+            <img class="groupie-image" src="{{.Artist.Image}}" alt="{{.Artist.Name}}">
+            <h3><u>Locations:</u></h3>
+            {{range .Locations}}
+            <li>{{.}}</li>
+            {{end}}
+            <h3><u>Dates:</u></h3>
+            {{range .Dates}}
+            <li>{{.}}</li>
+            {{end}}
+            
+
+        </div>
+
+</body>
+</html>

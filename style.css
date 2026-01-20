@@ -1,0 +1,131 @@
+/* alright so we got the body plain and easy */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Brush Script MT', cursive;
+  background-color: #030c0c;
+  color: #FFFBDB;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden; /* prevent page scrollbar so .scroller handles scrolling */
+}
+/*this the header where we were supposed to put our search bar andd home button*/
+header {
+    background-color: #0a1a1a;
+    height: 100px; 
+    min-height: 100px; 
+    padding: 10px 0;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+
+/*container for group cards in a row*/
+.group-cards-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) !important; 
+    gap: 20px;
+    padding: 20px;
+    margin: 0 auto; 
+}
+
+.group-card {
+    background-color: #0a1a1a;
+    border: 2px solid #FFFBDB;
+    border-radius: 10px;
+    padding: 20px;
+    height: 350px;
+    /* Width is controlled by grid */
+}
+
+.group-card:hover {
+    background-color: #153333;
+    transform: scale(1.05);
+    cursor: pointer;
+    box-shadow: 0 0 30px #5E3023;
+}
+
+/*simple padding for our groupie tracker logo*/
+h1{
+    padding-bottom: 100px;
+}
+
+h3 {
+    margin: 10px 0;
+}
+
+
+.scroller {
+  flex: 1 1 auto;
+  overflow-y: auto; /* use only this scrollbar */
+  scrollbar-color: #5E3023 #030c0c;
+  scrollbar-width: thin;
+}
+.scroller:hover {
+  scrollbar-color: #5E3023 #030c0c;
+  scrollbar-arrow-color: #030c0c;
+}
+.scroller::-webkit-scrollbar-button {
+  background-color: #030c0c;
+}
+.scroller::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Correct vertical button selectors for WebKit-based browsers */
+.scroller::-webkit-scrollbar-button:vertical:decrement,
+.scroller::-webkit-scrollbar-button:vertical:increment {
+  display: none;
+  height: 0;
+}
+a {
+    display: contents;
+    text-decoration: none;
+    color: #FFFBDB;
+}
+
+.groupie-image {
+    width: 40%;
+    position: fixed;
+    right: 50px;
+    top: 170px;
+    border-radius: 15px;
+    border: 3px solid #FFFBDB;
+    box-shadow: 0 0 30px #FFFBDB;
+    z-index: 10;
+
+}
+.info-card {
+    background-color: #0a1a1a;
+    border: 2px solid #FFFBDB;
+    border-radius: 10px;
+    padding: 20px;
+    position: fixed;
+    left: auto;
+    margin-top: 120px;
+    height: 83%;
+    text-align: left;
+    width: 50%;
+}
+.material-symbols-outlined {
+
+  position: absolute;
+  left: 10px;
+  font-size: 40px;
+  transform: scale(3);
+  margin: 20px;
+  margin-bottom: 10px;
+  font-variation-settings:
+  'FILL' 0,
+  'wght' 400,
+  'GRAD' 0,
+  'opsz' 48;
+}
+

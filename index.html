@@ -1,0 +1,38 @@
+<html>
+<head>
+    <!--alright so this is the head-->
+    <title>Groupie Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=home" />
+</head>
+<body>
+    
+    <header><a href="index.html"><span class="material-symbols-outlined">
+home
+</span></a>search bar probabbly</header>
+    <h1>Welcome to Groupie Tracker</h1>
+    <div class="scroller">
+<div class="group-cards-container">
+    {{range .}}
+    <a href="/artist?id={{.ID}}">
+    <div class="group-card">
+        <img src="{{.Image}}" alt="{{.Name}}">
+        <h3>{{.Name}}</h3>
+    </div>
+</a>
+    {{end}}
+    <script>
+function viewArtist(id, name) {
+    // Store in localStorage
+    localStorage.setItem('selectedArtistId', id);
+    localStorage.setItem('selectedArtistName', name);
+    
+    // Redirect
+    window.location.href = "groupie.html";
+}
+</script>
+</div>
+</div>
+
+</body>
+</html>

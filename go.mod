@@ -1,0 +1,3 @@
+module GROUPIE-TRACKER
+
+go 1.25.3
