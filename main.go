@@ -156,6 +156,7 @@ func ArtistDetailHandler(w http.ResponseWriter, r *http.Request) {
 func main() {
 	// Serve CSS from current directory (where main.go is)
 	http.Handle("/style.css", http.FileServer(http.Dir(".")))
+	http.Handle("/script.js", http.FileServer(http.Dir(".")))
 	http.Handle("/groupie.html", http.FileServer(http.Dir(".")))
 	http.Handle("/index.html", http.FileServer(http.Dir(".")))
 

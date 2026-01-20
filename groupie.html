@@ -20,18 +20,27 @@ home
             <h3>{{.}}</h3>
             {{end}}
             <h3><u>Formation Year:</u> {{.Artist.CreationDate}}</h3>
+
+
             <h3><u>Origin:</u> {{.Artist.FirstAlbum}}</h3>
+
+
             <img class="groupie-image" src="{{.Artist.Image}}" alt="{{.Artist.Name}}">
-            <h3><u>Locations:</u></h3>
+
+
+            <button id="showLocationsButton">Locations :</button>
+            <button id="showDatesButton">Dates :</button>
+            <div id="locationsDiv" style="display:none;">
             {{range .Locations}}
             <li>{{.}}</li>
             {{end}}
+            </div>
+            <div id="datesDiv" style="display:none;">
             <h3><u>Dates:</u></h3>
             {{range .Dates}}
             <li>{{.}}</li>
             {{end}}
-            
-
+            </div>
         </div>
 
 </body>

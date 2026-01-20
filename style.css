@@ -24,6 +24,22 @@ header {
     position: relative;
 }
 
+button{
+    border-color: #FFFBDB;
+    height: 50px;
+    width: 100px;
+    background-color: #0a1a1a;
+    color: #FFFBDB;
+    font-size: 16px;
+    border-radius: 10px;
+}
+button:hover {
+    background-color: #153333;
+    transform: scale(1.05);
+    cursor: pointer;
+    box-shadow: 0 0 30px #5E3023; 
+}
+
 
 /*container for group cards in a row*/
 .group-cards-container {
