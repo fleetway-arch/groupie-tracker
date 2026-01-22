@@ -1,7 +1,20 @@
-function Makevisible() {
-    document.getElementById("invisible").style.display = "block";
-
+function makeVisible(divId) {
+    document.getElementById(divId).style.display = "flex";
 }
+
+// Script runs after the DOM is fully loaded
+document.addEventListener("DOMContentLoaded", function() {
+    document.getElementById("showLocationsButton").addEventListener("click", function() {
+        makeVisible("locationsDiv");
+    });
+    document.getElementById("showDatesButton").addEventListener("click", function() {
+        makeVisible("datesDiv");
+    });
+     document.getElementById("geolocalizationButton").addEventListener("click", function() {
+        makeVisible("datesDiv");
+    });
+});
+
 
 // script.js - Complete Google Maps integration
 

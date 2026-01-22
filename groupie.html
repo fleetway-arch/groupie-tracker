@@ -18,24 +18,11 @@
         <h3><u>Origin:</u> {{.Artist.FirstAlbum}}</h3>
         <img class="groupie-image" src="{{.Artist.Image}}" alt="{{.Artist.Name}}" width="300">
         
-        <!-- MAP SECTION -->
-        <div class="map-container">
-            <h3 class="map-title"><u>Concert Locations Map:</u></h3>
-            <div id="map">Loading map...</div>
-        </div>
-        
         <!-- Hidden data bridge -->
         <div id="map-data" 
              data-artist="{{.Artist.Name}}"
              data-locations='{{toJSON .Locations}}'
              style="display: none;">
-        </div>
-        
-        <h3><u>Locations:</u> (Click to show on map)</h3>
-        <div id="locations-list">
-            {{range .Locations}}
-            <div class="concert-location" onclick="showOnMap('{{.}}')">{{.}}</div>
-            {{end}}
         </div>
         
         {{if .Dates}}
@@ -44,6 +31,11 @@
             {{range .Dates}}<li>{{.}}</li>{{end}}
         </ul>
         {{end}}
+        <!-- MAP SECTION -->
+        <div class="map-container">
+            <h3 class="map-title"><u>Concert Locations Map:</u></h3>
+            <div id="map">Loading map...</div>
+        </div>
     </div>
 
     <!-- Load scripts in correct order -->
