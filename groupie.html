@@ -1,13 +1,12 @@
+<!DOCTYPE html>
 <html>
 <head>
-    <!--alright so this is the head-->
-    <title>Groupie Tracker</title>
+    <title>Groupie Tracker - {{.Artist.Name}}</title>
     <link rel="stylesheet" href="style.css">
-     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=home" />
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-     <script src="script.js"></script> 
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
 </head>
 <body>
+<<<<<<< HEAD
     <header><a href="index.html"><span class="material-symbols-outlined">
 home
 </span></a>search bar probabbly</header>
@@ -43,8 +42,67 @@ home
             {{end}}
             </div>
 
+=======
+    <header>
+        <a href="/"><span class="material-symbols-outlined">home</span></a>
+    </header>
+>>>>>>> test
 
+    <div class="info-card">
+        <h3><u>Name:</u> {{.Artist.Name}}</h3>
+        <h3><u>Members:</u> {{len .Artist.Members}}</h3>
+        {{range .Artist.Members}}<h3>{{.}}</h3>{{end}}
+        <h3><u>Formation Year:</u> {{.Artist.CreationDate}}</h3>
+        <h3><u>Origin:</u> {{.Artist.FirstAlbum}}</h3>
+        <img class="groupie-image" src="{{.Artist.Image}}" alt="{{.Artist.Name}}" width="300">
+        
+        <!-- MAP SECTION -->
+        <div class="map-container">
+            <h3 class="map-title"><u>Concert Locations Map:</u></h3>
+            <div id="map">Loading map...</div>
         </div>
+        
+        <!-- Hidden data bridge -->
+        <div id="map-data" 
+             data-artist="{{.Artist.Name}}"
+             data-locations='{{toJSON .Locations}}'
+             style="display: none;">
+        </div>
+        
+        <h3><u>Locations:</u> (Click to show on map)</h3>
+        <div id="locations-list">
+            {{range .Locations}}
+            <div class="concert-location" onclick="showOnMap('{{.}}')">{{.}}</div>
+            {{end}}
+        </div>
+        
+        {{if .Dates}}
+        <h3><u>Dates:</u></h3>
+        <ul>
+            {{range .Dates}}<li>{{.}}</li>{{end}}
+        </ul>
+        {{end}}
+    </div>
 
+    <!-- Load scripts in correct order -->
+    <script>
+        // Extract data from HTML (runs immediately)
+        const mapDataElement = document.getElementById('map-data');
+        if (mapDataElement) {
+            window.groupieData = {
+                artist: mapDataElement.dataset.artist,
+                locations: JSON.parse(mapDataElement.dataset.locations || '[]')
+            };
+            console.log("Data loaded:", window.groupieData);
+        }
+    </script>
+    
+    <!-- Load external JavaScript -->
+    <script src="script.js"></script>
+    
+    <!-- Load Google Maps with API key -->
+    <script async defer
+        src="https://maps.googleapis.com/maps/api/js?key={{.GoogleMapsAPIKey}}&callback=initMap&libraries=places">
+    </script>
 </body>
 </html>

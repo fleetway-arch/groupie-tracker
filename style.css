@@ -145,3 +145,46 @@ a {
   'opsz' 48;
 }
 
+        .map-container {
+            margin: 20px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        #map {
+            height: 500px;
+            width: 100%;
+        }
+        .map-title {
+            background: #4285F4;
+            color: white;
+            padding: 10px 20px;
+            margin: 0;
+            font-size: 18px;
+            border-radius: 10px 10px 0 0;
+        }
+        .concert-location {
+            display: inline-block;
+            background: #f0f8ff;
+            padding: 5px 10px;
+            margin: 5px;
+            border-radius: 5px;
+            border-left: 4px solid #4285F4;
+            cursor: pointer;
+        }
+        .concert-location:hover {
+            background: #e1f0ff;
+        }
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+        .marker-info {
+            padding: 10px;
+            max-width: 200px;
+        }
+        .marker-info h4 {
+            margin: 0 0 5px 0;
+            color: #4285F4;
+        }
