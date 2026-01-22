@@ -6,47 +6,9 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
 </head>
 <body>
-<<<<<<< HEAD
-    <header><a href="index.html"><span class="material-symbols-outlined">
-home
-</span></a>search bar probabbly</header>
-
-<div class="info-card">
-    <!-- no need for a range cause it's only 1 artis except one the memebers where we just cycle trough that part of the api -->
-            <h3><u>Name:</u> {{.Artist.Name}}</h3>
-            <h3><u>Members:</u> {{len .Artist.Members}}</h3>
-            {{range .Artist.Members}}
-            <h3>{{.}}</h3>
-            {{end}}
-            <h3><u>Formation Year:</u> {{.Artist.CreationDate}}</h3>
-
-
-            <h3><u>Origin:</u> {{.Artist.FirstAlbum}}</h3>
-
-
-            <img class="groupie-image" src="{{.Artist.Image}}" alt="{{.Artist.Name}}">
-
-
-            <button id="showLocationsButton">Locations :</button>
-            <button id="showDatesButton">Dates :</button>
-            <button id="geolocalizationButton">Geolocalization :</button>
-            <div id="locationsDiv" style="display:none;">
-            {{range .Locations}}
-            <li>{{.}}</li>
-            {{end}}
-            </div>
-            <div id="datesDiv" style="display:none;">
-            <h3><u>Dates:</u></h3>
-            {{range .Dates}}
-            <li>{{.}}</li>
-            {{end}}
-            </div>
-
-=======
     <header>
         <a href="/"><span class="material-symbols-outlined">home</span></a>
     </header>
->>>>>>> test
 
     <div class="info-card">
         <h3><u>Name:</u> {{.Artist.Name}}</h3>
