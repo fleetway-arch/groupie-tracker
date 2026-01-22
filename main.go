@@ -5,8 +5,20 @@ import (
 	"html/template"
 	"log"
 	"net/http"
+	"os"
 	"strconv"
+	"strings"
 )
+
+var googleMapsAPIKey string
+
+func init() {
+	googleMapsAPIKey = os.Getenv("GOOGLE_MAPS_API_KEY")
+	if googleMapsAPIKey == "" {
+		googleMapsAPIKey = "AIzaSyC9am0MZP78DgCbe5GF7y_0tTla7cSfXHE"
+		log.Println("Warning: Using default API key. Set GOOGLE_MAPS_API_KEY env variable.")
+	}
+}
 
 type Artist struct {
 	ID           int      `json:"id"`
@@ -16,6 +28,7 @@ type Artist struct {
 	CreationDate int      `json:"creationDate"`
 	FirstAlbum   string   `json:"firstAlbum"`
 }
+
 type LocationsResponse struct {
 	Locations []string `json:"locations"`
 }
@@ -29,44 +42,71 @@ type RelationsResponse struct {
 	DatesLocations map[string][]string `json:"datesLocations"`
 }
 
+type ArtistDetailData struct {
+	Artist           Artist
+	Locations        []string
+	Dates            []string
+	Relations        map[string][]string
+	GoogleMapsAPIKey string
+}
+
+// Function to clean location names
+func cleanLocationName(location string) string {
+	cleaned := strings.ReplaceAll(location, "_", " ")
+	words := strings.Fields(cleaned)
+	for i, word := range words {
+		if len(word) > 0 {
+			words[i] = strings.ToUpper(word[:1]) + strings.ToLower(word[1:])
+		}
+	}
+	return strings.Join(words, " ")
+}
+
+// Convert Go data to JSON for JavaScript
+func toJSON(v interface{}) string {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return "[]"
+	}
+	return string(b)
+}
+
+// Template functions
+var funcMap = template.FuncMap{
+	"toJSON": toJSON,
+}
+
 var tpl = template.Must(template.ParseFiles("index.html"))
 
 func ArtistHandler(w http.ResponseWriter, r *http.Request) {
-	if r.Method == "POST" {
-		http.NotFound(w, r)
-		return
-	}
-	if r.URL.Path != "/" {
+	if r.Method != "GET" || r.URL.Path != "/" {
 		http.NotFound(w, r)
 		return
 	}
 
-	// 2. Get artists from API
-	resp, _ := http.Get("https://groupietrackers.herokuapp.com/api/artists")
+	resp, err := http.Get("https://groupietrackers.herokuapp.com/api/artists")
+	if err != nil {
+		http.Error(w, "Failed to fetch artists", 500)
+		return
+	}
 	defer resp.Body.Close()
 
-	tpl, _ = template.ParseFiles("index.html")
 	var artists []Artist
-	json.NewDecoder(resp.Body).Decode(&artists)
-	// 3. Render HTML with artists data
-	_ = tpl.Execute(w, artists)
+	if err := json.NewDecoder(resp.Body).Decode(&artists); err != nil {
+		http.Error(w, "Failed to decode artists", 500)
+		return
+	}
 
+	tpl.Execute(w, artists)
 }
 
-// Add these structs near the top of main.go (after the Artist struct)
-
 func ArtistDetailHandler(w http.ResponseWriter, r *http.Request) {
-	if r.Method == "POST" {
+	if r.Method != "GET" || r.URL.Path != "/artist" {
 		http.NotFound(w, r)
 		return
 	}
 
-	if r.URL.Path != "/artist" {
-		http.NotFound(w, r)
-		return
-	}
 	id := r.URL.Query().Get("id")
-
 	if id == "" {
 		http.Error(w, "Missing artist ID", 400)
 		return
@@ -81,20 +121,20 @@ func ArtistDetailHandler(w http.ResponseWriter, r *http.Request) {
 	// Fetch artist
 	resp, err := http.Get("https://groupietrackers.herokuapp.com/api/artists/" + id)
 	if err != nil {
-		http.Error(w, "Failed to fetch artist data", 500)
+		http.Error(w, "Failed to fetch artist", 500)
 		return
 	}
 	defer resp.Body.Close()
 
 	var artist Artist
 	if err := json.NewDecoder(resp.Body).Decode(&artist); err != nil {
-		http.Error(w, "Failed to decode artist data", 500)
+		http.Error(w, "Failed to decode artist", 500)
 		return
 	}
 
 	// Fetch locations
-	resp, err = http.Get("https://groupietrackers.herokuapp.com/api/locations/" + id)
 	var locations []string
+	resp, err = http.Get("https://groupietrackers.herokuapp.com/api/locations/" + id)
 	if err == nil {
 		defer resp.Body.Close()
 		var locResp LocationsResponse
@@ -103,8 +143,9 @@ func ArtistDetailHandler(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	resp, err = http.Get("https://groupietrackers.herokuapp.com/api/dates/" + id)
+	// Fetch dates
 	var dates []string
+	resp, err = http.Get("https://groupietrackers.herokuapp.com/api/dates/" + id)
 	if err == nil {
 		defer resp.Body.Close()
 		var datesResp DatesResponse
@@ -113,8 +154,9 @@ func ArtistDetailHandler(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	resp, err = http.Get("https://groupietrackers.herokuapp.com/api/relation/" + id)
+	// Fetch relations
 	var relations map[string][]string
+	resp, err = http.Get("https://groupietrackers.herokuapp.com/api/relation/" + id)
 	if err == nil {
 		defer resp.Body.Close()
 		var relationsResp RelationsResponse
@@ -123,43 +165,40 @@ func ArtistDetailHandler(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	// Create a new struct that includes everything
-	type ArtistWithExtras struct {
-		Artist
-		Locations []string
-		Dates     []string
-		Relations map[string][]string
+	// Clean location names
+	var cleanedLocations []string
+	for _, loc := range locations {
+		cleanedLocations = append(cleanedLocations, cleanLocationName(loc))
 	}
 
-	data := ArtistWithExtras{
-		Artist:    artist,
-		Locations: locations,
-		Dates:     dates,
-		Relations: relations,
-		// Add dates and relations if needed
+	data := ArtistDetailData{
+		Artist:           artist,
+		Locations:        cleanedLocations,
+		Dates:            dates,
+		Relations:        relations,
+		GoogleMapsAPIKey: googleMapsAPIKey,
 	}
 
-	tmpl, err := template.ParseFiles("groupie.html")
+	tmpl, err := template.New("groupie.html").Funcs(funcMap).ParseFiles("groupie.html")
 	if err != nil {
 		http.Error(w, "Failed to parse template", 500)
 		return
 	}
 
-	// Now template can use .Name, .Image, .Locations directly
 	if err := tmpl.Execute(w, data); err != nil {
 		http.Error(w, "Failed to execute template", 500)
 		return
 	}
 }
 
-// simple golang server not a lot to say
 func main() {
-	// Serve CSS from current directory (where main.go is)
+	// Serve static files
 	http.Handle("/style.css", http.FileServer(http.Dir(".")))
+	http.Handle("/script.js", http.FileServer(http.Dir(".")))
 	http.Handle("/groupie.html", http.FileServer(http.Dir(".")))
 	http.Handle("/index.html", http.FileServer(http.Dir(".")))
 
-	// Your route
+	// Routes
 	http.HandleFunc("/", ArtistHandler)
 	http.HandleFunc("/artist", ArtistDetailHandler)
 
