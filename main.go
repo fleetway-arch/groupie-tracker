@@ -50,6 +50,11 @@ type ArtistDetailData struct {
 	GoogleMapsAPIKey string
 }
 
+type IndexArtist struct {
+	Artist
+	Locations []string
+}
+
 // Function to clean location names
 func cleanLocationName(location string) string {
 	cleaned := strings.ReplaceAll(location, "_", " ")
@@ -97,7 +102,29 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	tpl.Execute(w, artists)
+	var indexArtists []IndexArtist
+	for _, artist := range artists {
+		id := strconv.Itoa(artist.ID)
+		var locations []string
+		resp, err := http.Get("https://groupietrackers.herokuapp.com/api/locations/" + id)
+		if err == nil {
+			var locResp LocationsResponse
+			if json.NewDecoder(resp.Body).Decode(&locResp) == nil {
+				locations = locResp.Locations
+			}
+			resp.Body.Close()
+		}
+		var cleanedLocations []string
+		for _, loc := range locations {
+			cleanedLocations = append(cleanedLocations, cleanLocationName(loc))
+		}
+		indexArtists = append(indexArtists, IndexArtist{
+			Artist:    artist,
+			Locations: cleanedLocations,
+		})
+	}
+
+	tpl.Execute(w, indexArtists)
 }
 
 func ArtistDetailHandler(w http.ResponseWriter, r *http.Request) {

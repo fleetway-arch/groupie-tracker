@@ -277,10 +277,15 @@ function searchName() {
     
     itemElements.forEach(function(itemElement) {
         var nameElement = itemElement.querySelector('h3');
+        var membersElements = itemElement.querySelectorAll('.members');
         if (nameElement) {
             var itemName = nameElement.textContent.toLowerCase();
+            var membersText = '';
+            membersElements.forEach(function(el) {
+                membersText += el.textContent.toLowerCase() + ' ';
+            });
             
-            if (itemName.includes(searchText)) {
+            if (itemName.includes(searchText) || membersText.includes(searchText)) {
                 itemElement.style.display = 'block';
             } else {
                 itemElement.style.display = 'none';
@@ -311,13 +316,29 @@ function searchSuggestions() {
     
     itemElements.forEach(function(itemElement) {
         var nameElement = itemElement.querySelector('h3');
+        var membersElements = itemElement.querySelectorAll('.members');
         if (nameElement) {
             var itemName = nameElement.textContent.toLowerCase();
+            var membersText = '';
+            membersElements.forEach(function(el) {
+                membersText += el.textContent.toLowerCase() + ' ';
+            });
             
-            if (itemName.includes(searchText)) {
+            if (itemName.includes(searchText) || membersText.includes(searchText)) {
+                var members = membersElements[0] ? membersElements[0].textContent : '';
+                var firstAlbum = membersElements[1] ? membersElements[1].textContent : '';
+                var creationDate = membersElements[2] ? membersElements[2].textContent : '';
+                var locations = membersElements[3] ? membersElements[3].textContent : '';
+                
                 var suggestionItem = document.createElement('div');
                 suggestionItem.className = 'suggestion-item';
-                suggestionItem.innerHTML = '<h3 class="suggestion-container">' + nameElement.textContent + '</h3>';
+                suggestionItem.innerHTML = `
+                    <h3 class="suggestion-container">${nameElement.textContent}</h3>
+                    <p><strong>Members:</strong> ${members}</p>
+                    <p><strong>First Album:</strong> ${firstAlbum}</p>
+                    <p><strong>Creation Date:</strong> ${creationDate}</p>
+                    <p><strong>Locations:</strong> ${locations}</p>
+                `;
                 suggestionsContainer.appendChild(suggestionItem);
                 suggestionItem.addEventListener('click', function() {
                     window.location.href = itemElement.href;

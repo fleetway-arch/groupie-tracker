@@ -28,6 +28,11 @@
     <div class="group-card">
         <img src="{{.Image}}" alt="{{.Name}}">
         <h3>{{.Name}}</h3>
+        <span class="members" style="display:none;">{{range .Members}}{{.}} {{end}}</span>
+        <span class="members" style="display:none;">{{.FirstAlbum}}</span>
+        <span class="members" style="display:none;">{{.CreationDate}}</span>
+        <span class="members" style="display:none;">{{.Locations}}</span>
+
     </div>
 </a>
     {{end}}
