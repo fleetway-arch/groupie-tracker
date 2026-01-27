@@ -270,6 +270,65 @@ function showError(error) {
     console.error("Map Error:", error);
 }
 
+
+function searchName() {
+    var searchText = document.getElementById('searchInput').value.toLowerCase();
+    var itemElements = document.querySelectorAll('a[href^="/artist?id="]');
+    
+    itemElements.forEach(function(itemElement) {
+        var nameElement = itemElement.querySelector('h3');
+        if (nameElement) {
+            var itemName = nameElement.textContent.toLowerCase();
+            
+            if (itemName.includes(searchText)) {
+                itemElement.style.display = 'block';
+            } else {
+                itemElement.style.display = 'none';
+            }
+        }
+    });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    var searchInput = document.getElementById('searchInput');
+    if (searchInput) {
+        searchInput.addEventListener('input', searchName);
+        searchInput.addEventListener('input', searchSuggestions);
+    }
+});
+
+function searchSuggestions() {
+    var searchText = document.getElementById('searchInput').value.toLowerCase();
+    var suggestionsContainer = document.getElementById('suggestions');
+    suggestionsContainer.innerHTML = ''; 
+    
+    if (searchText.length === 0) {
+        suggestionsContainer.style.display = 'none';
+        return; 
+    }
+    
+    var itemElements = document.querySelectorAll('a[href^="/artist?id="]');
+    
+    itemElements.forEach(function(itemElement) {
+        var nameElement = itemElement.querySelector('h3');
+        if (nameElement) {
+            var itemName = nameElement.textContent.toLowerCase();
+            
+            if (itemName.includes(searchText)) {
+                var suggestionItem = document.createElement('div');
+                suggestionItem.className = 'suggestion-item';
+                suggestionItem.innerHTML = '<h3 class="suggestion-container">' + nameElement.textContent + '</h3>';
+                suggestionsContainer.appendChild(suggestionItem);
+                suggestionItem.addEventListener('click', function() {
+                    window.location.href = itemElement.href;
+                });
+            }
+        }
+    });
+    
+    suggestionsContainer.style.display = suggestionsContainer.children.length > 0 ? 'block' : 'none';
+}
+
 // Make functions available globally
 window.initMap = initMap;
 window.showOnMap = showOnMap;

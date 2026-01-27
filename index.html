@@ -3,16 +3,26 @@
     <!--alright so this is the head-->
     <title>Groupie Tracker</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=home" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=home,search" />
+     <script src="script.js" defer></script>
 </head>
 <body>
-    
-    <header><a href="index.html"><span class="material-symbols-outlined">
-home
-</span></a>search bar probabbly</header>
+
+<header>
+    <a href="index.html">
+  <span class="material-symbols-outlined home-icon">home</span>
+</a>
+  <!-- Search bar stays here -->
+  <div class="search">
+    <span class="material-symbols-outlined search-icon">search</span>
+    <input id="searchInput" class="search-input" type="search" autocomplete="off" placeholder="Search something" oninput="searchName()"> >
+     <div id="suggestions" class="suggestions-container"></div>
+  </div>
+</header>
+
     <h1>Welcome to Groupie Tracker</h1>
     <div class="scroller">
-<div class="group-cards-container">
+    <div class="group-cards-container">
     {{range .}}
     <a href="/artist?id={{.ID}}">
     <div class="group-card">
@@ -33,6 +43,5 @@ function viewArtist(id, name) {
 </script>
 </div>
 </div>
-
 </body>
 </html>

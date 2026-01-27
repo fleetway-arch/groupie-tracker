@@ -3,12 +3,21 @@
 <head>
     <title>Groupie Tracker - {{.Artist.Name}}</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=home,search" /></head>
+    <link src="script.js" defer></script>
 </head>
-<body>
+    <body>
     <header>
-        <a href="/"><span class="material-symbols-outlined">home</span></a>
-    </header>
+    <a href="index.html">
+
+    <span class="material-symbols-outlined home-icon">home</span>
+    </a>
+    <div class="search">
+    <span class="material-symbols-outlined search-icon">search</span>
+    <input class="search-input" type="search" placeholder="Search something" oninput="searchName()">
+     <div id="suggestions" class="suggestions-container"></div>
+    </div>
+</header>
 
     <div class="info-card">
         <h3><u>Name:</u> {{.Artist.Name}}</h3>
@@ -24,11 +33,16 @@
              data-locations='{{toJSON .Locations}}'
              style="display: none;">
         </div>
-        
+        <h3><u>Locations:</u> (Click to show on map)</h3>
+	        <div id="locations-list">
+	            {{range .Locations}}
+	            <div class="concert-location" onclick="showOnMap('{{.}}')">{{.}}</div>
+	            {{end}}
+	        </div>
         {{if .Dates}}
         <h3><u>Dates:</u></h3>
         <ul>
-            {{range .Dates}}<li>{{.}}</li>{{end}}
+            {{range .Dates}}<li>{{.}}</li> {{end}}
         </ul>
         {{end}}
         <!-- MAP SECTION -->
